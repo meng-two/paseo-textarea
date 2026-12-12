@@ -83,6 +83,17 @@ test("backtick pairs like a bracket, but not when it closes a code span", () => 
   assert.equal(run("`|`", "`"), "``|");
   assert.equal(run("a `b|", "`"), null);
 });
+test("quotes pair like backticks, but not after a letter or digit", () => {
+  for (const q of ["'", '"']) {
+    assert.equal(run("a |", q), `a ${q}|${q}`);
+    assert.equal(run(`${q}|${q}`, q), `${q}${q}|`);
+    assert.equal(run(`a ${q}b|`, q), null);
+    assert.equal(run("don|", q), null);
+    assert.equal(run("가|", q), null);
+    assert.equal(run("5|", q), null);
+    assert.equal(run("(|)", q), `(${q}|${q})`);
+  }
+});
 test("-> and <- become arrows; <- drops the auto-closed >", () => {
   assert.equal(run("a -|", ">"), "a →|");
   assert.equal(run("a <|>", "-"), "a ←|");
@@ -91,7 +102,7 @@ test("-> and <- become arrows; <- drops the auto-closed >", () => {
   assert.equal(run("x|", ">"), null);
 });
 test("Backspace right after an auto-close removes the pair, otherwise only the opening", () => {
-  for (const [o, c] of [["(", ")"], ["<", ">"], ["{", "}"], ["`", "`"]]) {
+  for (const [o, c] of [["(", ")"], ["<", ">"], ["{", "}"], ["`", "`"], ["'", "'"], ['"', '"']]) {
     assert.equal(run(`a${o}|${c}b`, "Backspace", {}, false, true), "a|b");
     assert.equal(run(`a${o}|${c}b`, "Backspace"), null);
   }

@@ -27,7 +27,7 @@ Plugins must be enabled on the daemon (**Settings → Plugins → Enable plugins
 | Ctrl+C / Ctrl+X (no selection) | Copy / cut the current line |
 | Quote or bracket over a selection | Wrap the selection |
 | Third backtick on an empty line | Add the closing fence |
-| `(` `<` `{` `` ` `` | Insert the closing character and put the caret between |
+| `(` `<` `{` `` ` `` `'` `"` | Insert the closing character and put the caret between (a quote right after a letter or digit stays single) |
 | `->` / `<-` | Turn into `→` / `←` |
 | Ctrl+S | Stash / unstash (see below) |
 

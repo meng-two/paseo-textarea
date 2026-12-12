@@ -25,7 +25,10 @@ export const WRAP_PAIRS: Record<string, string> = {
   "~": "~",
   "<": ">",
 };
-export const AUTO_CLOSE: Record<string, string> = { "(": ")", "<": ">", "{": "}", "`": "`" };
+export const AUTO_CLOSE: Record<string, string> = { "(": ")", "<": ">", "{": "}", "`": "`", "'": "'", '"': '"' };
+/** Openings that are also their own closing (backtick, quotes). */
+const SYMMETRIC = new Set(["`", "'", '"']);
+const WORD_CHAR = /[\p{L}\p{N}_]/u;
 
 const BULLET = "- ";
 const BULLETS = [BULLET, "* ", "+ "];
@@ -207,8 +210,10 @@ export function fence(text: string, start: number, end: number): Edit | null {
 export function autoClose(text: string, start: number, end: number, opening: string): Edit | null {
   const close = AUTO_CLOSE[opening];
   if (close === undefined || start !== end) return null;
-  // A backtick that extends a run, or closes a code span (odd count before it on the line), stays single.
-  if (opening === "`" && (text[start - 1] === "`" || (lineBefore(text, start).split("`").length - 1) % 2 === 1)) return null;
+  // A backtick or quote that extends a run, or closes an open span (odd count before it on the line), stays single.
+  if (SYMMETRIC.has(opening) && (text[start - 1] === opening || (lineBefore(text, start).split(opening).length - 1) % 2 === 1)) return null;
+  // A quote right after a letter or digit is an apostrophe or a unit (don't, 5"), not an opening.
+  if (opening !== "`" && SYMMETRIC.has(opening) && start > 0 && WORD_CHAR.test(text[start - 1])) return null;
   return {
     value: text.slice(0, start) + opening + close + text.slice(end),
     start: start + 1,
