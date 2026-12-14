@@ -23,7 +23,7 @@ paseo plugin add git:nasus1263/paseo-textarea
 | Ctrl+D | 줄 삭제 |
 | Ctrl+L | `- ` 글머리 토글 |
 | Alt+↑ / Alt+↓ | 줄 이동 |
-| Ctrl+Space | 줄 전체 선택 |
+| Ctrl+Space | 줄 전체 선택 (빈 줄이면 Paseo로 넘김) |
 | Ctrl+C / Ctrl+X (선택 없음) | 현재 줄 복사 / 잘라내기 |
 | 선택 후 따옴표·괄호 | 선택 영역 감싸기 |
 | 빈 줄에서 백틱 세 번째 | 닫는 펜스 추가 |

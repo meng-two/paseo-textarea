@@ -109,3 +109,10 @@ test("Backspace right after an auto-close removes the pair, otherwise only the o
   assert.equal(run("a(|b", "Backspace", {}, false, true), null);
   assert.equal(run("a[(|)]", "Backspace", {}, false, true), null);
 });
+
+test("Ctrl+Space selects non-blank lines, passes through on blank ones", () => {
+  const ctrlSpace = (s) => { const p = parse(s); return show(editForKey(p.text, p.start, p.end, key(" ", { ctrl: true }), false)); };
+  assert.equal(ctrlSpace("a\nb|c\nd"), "a\n[bc]\nd");
+  assert.equal(ctrlSpace("a\n|\nd"), null);
+  assert.equal(ctrlSpace("a\n  |\nd"), null);
+});

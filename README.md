@@ -23,7 +23,7 @@ Plugins must be enabled on the daemon (**Settings → Plugins → Enable plugins
 | Ctrl+D | Delete the line |
 | Ctrl+L | Toggle `- ` bullets |
 | Alt+Up / Alt+Down | Move lines |
-| Ctrl+Space | Select whole lines |
+| Ctrl+Space | Select whole lines (blank line: passed to Paseo) |
 | Ctrl+C / Ctrl+X (no selection) | Copy / cut the current line |
 | Quote or bracket over a selection | Wrap the selection |
 | Third backtick on an empty line | Add the closing fence |

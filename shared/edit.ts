@@ -116,8 +116,10 @@ export function dedent(text: string, start: number, end: number): Edit | null {
   return edits.length ? applyEdits(text, start, end, edits) : null;
 }
 
-export function selectLines(text: string, start: number, end: number): Edit {
+/** Blank lines return null so Ctrl+Space falls through to Paseo (the keyword palette). */
+export function selectLines(text: string, start: number, end: number): Edit | null {
   const [ls, le] = lineSpan(text, start, end);
+  if (!text.slice(ls, le).trim()) return null;
   return { value: text, start: ls, end: le };
 }
 
