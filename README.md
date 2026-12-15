@@ -9,7 +9,7 @@ A [Paseo](https://paseo.sh) plugin that adds editor-style keys to the agent mess
 ## Install
 
 ```bash
-paseo plugin add git:nasus1263/paseo-textarea
+paseo plugin add git:meng-two/paseo-textarea
 ```
 
 Plugins must be enabled on the daemon (**Settings → Plugins → Enable plugins**). Requires Paseo `>=0.16.0-beta.2`.
@@ -44,7 +44,7 @@ Set aside what you are writing, per workspace. Stored on the daemon in `~/.paseo
 
 ## Other plugins
 
-A plugin can give its own multiline fields these keys (all but the stash) by passing `dataSet={{ paseoTextarea: "" }}` to the `TextInput`, which renders the `data-paseo-textarea` attribute. [paseo-doc-ask](https://github.com/nasus1263/paseo-doc-ask) uses this for its input boxes. Without paseo-textarea installed the attribute does nothing.
+A plugin can give its own multiline fields these keys (all but the stash) by passing `dataSet={{ paseoTextarea: "" }}` to the `TextInput`, which renders the `data-paseo-textarea` attribute. [paseo-doc-ask](https://github.com/meng-two/paseo-doc-ask) uses this for its input boxes. Without paseo-textarea installed the attribute does nothing.
 
 ## Notes
 

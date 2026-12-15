@@ -9,7 +9,7 @@
 ## 설치
 
 ```bash
-paseo plugin add git:nasus1263/paseo-textarea
+paseo plugin add git:meng-two/paseo-textarea
 ```
 
 데몬에서 플러그인이 켜져 있어야 한다(**Settings → Plugins → Enable plugins**). Paseo `>=0.16.0-beta.2`.
@@ -44,7 +44,7 @@ Enter, Ctrl+Enter는 Paseo 기본 동작 그대로.
 
 ## 다른 플러그인에서 쓰기
 
-다른 플러그인도 자기 여러 줄 입력칸의 `TextInput`에 `dataSet={{ paseoTextarea: "" }}`를 넘기면(`data-paseo-textarea` 속성으로 렌더링) stash를 뺀 단축키가 그 칸에서도 동작한다. [paseo-doc-ask](https://github.com/nasus1263/paseo-doc-ask)의 입력칸이 이 방식을 쓴다. paseo-textarea가 설치되어 있지 않으면 속성은 아무 일도 하지 않는다.
+다른 플러그인도 자기 여러 줄 입력칸의 `TextInput`에 `dataSet={{ paseoTextarea: "" }}`를 넘기면(`data-paseo-textarea` 속성으로 렌더링) stash를 뺀 단축키가 그 칸에서도 동작한다. [paseo-doc-ask](https://github.com/meng-two/paseo-doc-ask)의 입력칸이 이 방식을 쓴다. paseo-textarea가 설치되어 있지 않으면 속성은 아무 일도 하지 않는다.
 
 ## 주의
 
